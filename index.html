@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket & Tennis Academy Manager</title>
+    <meta name="description" content="Manage academy students and fee payments effectively.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo"><i class="fas fa-trophy"></i></div>
+                <h2>Sports Pro</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="dashboard" id="nav-dashboard"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="#" class="nav-item" data-target="students" id="nav-students"><i class="fas fa-users"></i> All Students</a>
+                <a href="#" class="nav-item" data-target="due" id="nav-due"><i class="fas fa-exclamation-circle"></i> Fees Due</a>
+                <a href="#" class="nav-item" data-target="paid" id="nav-paid"><i class="fas fa-check-circle"></i> Fees Paid</a>
+                <a href="#" class="nav-item" data-target="today-collection" id="nav-today-collection"><i class="fas fa-hand-holding-usd"></i> Today's Collection</a>
+                <a href="#" class="nav-item" data-target="sirs" id="nav-sirs"><i class="fas fa-medal"></i> All Sirs</a>
+                <div class="sidebar-group">
+                    <a href="#" class="nav-item" onclick="toggleSidebarMenu('morning-submenu', event)"><i class="fas fa-sun"></i> Morning Batches <i class="fas fa-chevron-down" style="margin-left:auto; font-size:0.8rem;"></i></a>
+                    <div id="morning-submenu" style="display:none; flex-direction:column; margin-left: 20px; border-left: 2px solid var(--gray-200); padding-left: 5px; margin-top: 5px;">
+                        <a href="#" class="nav-item" data-target="morning-1" id="nav-morning-1" style="padding: 10px 15px;"><i class="fas fa-circle" style="font-size:0.4rem;"></i> 1 Batch</a>
+                        <a href="#" class="nav-item" data-target="morning-2" id="nav-morning-2" style="padding: 10px 15px;"><i class="fas fa-circle" style="font-size:0.4rem;"></i> 2 Batch</a>
+                    </div>
+                </div>
+
+                <div class="sidebar-group">
+                    <a href="#" class="nav-item" onclick="toggleSidebarMenu('evening-submenu', event)"><i class="fas fa-moon"></i> Evening Batches <i class="fas fa-chevron-down" style="margin-left:auto; font-size:0.8rem;"></i></a>
+                    <div id="evening-submenu" style="display:none; flex-direction:column; margin-left: 20px; border-left: 2px solid var(--gray-200); padding-left: 5px; margin-top: 5px;">
+                        <a href="#" class="nav-item" data-target="evening-1" id="nav-evening-1" style="padding: 10px 15px;"><i class="fas fa-circle" style="font-size:0.4rem;"></i> 1 Batch</a>
+                        <a href="#" class="nav-item" data-target="evening-2" id="nav-evening-2" style="padding: 10px 15px;"><i class="fas fa-circle" style="font-size:0.4rem;"></i> 2 Batch</a>
+                    </div>
+                </div>
+                <div style="margin-top: auto; padding: 20px;">
+                    <button class="btn-outline" style="width: 100%; border-color: var(--danger); color: var(--danger);" onclick="resetAllData()"><i class="fas fa-trash-alt"></i> Reset All Data</button>
+                </div>
+            </nav>
+        </aside>
+        
+        <main class="main-content">
+            <header class="topbar">
+                <h1 id="page-title">Dashboard</h1>
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search students...">
+                    </div>
+                    <button class="btn-primary" id="addStudentBtn"><i class="fas fa-plus"></i> Add Student</button>
+                </div>
+            </header>
+
+            <section id="dashboard" class="page-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(67, 97, 238, 0.1); color: #4361ee;"><i class="fas fa-users"></i></div>
+                        <div class="stat-info">
+                            <h3 id="totalStudents">0</h3>
+                            <p>Total Students</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(46, 196, 182, 0.1); color: #2ec4b6;"><i class="fas fa-check"></i></div>
+                        <div class="stat-info">
+                            <h3 id="paidStudents">0</h3>
+                            <p>Paid Students</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(230, 57, 70, 0.1); color: #e63946;"><i class="fas fa-exclamation"></i></div>
+                        <div class="stat-info">
+                            <h3 id="dueStudents">0</h3>
+                            <p>Due Students</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-section">
+                    <h2>Recent Students</h2>
+                    <div class="table-container">
+                        <table id="recentStudentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Name & Sir</th>
+                                    <th>Join Date</th>
+                                    <th>Next Fee Due</th>
+                                    <th>Fee</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Generated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="students" class="page-section">
+                <h2>All Enrolled Students</h2>
+                <div class="table-container">
+                    <table id="allStudentsTable">
+                        <thead>
+                            <tr>
+                                <th>Name & details</th>
+                                <th>Contact Info</th>
+                                <th>Joining / Due</th>
+                                <th>Fee & Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Generated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="due" class="page-section">
+                <h2>Students with Fees Due</h2>
+                <div class="student-grid" id="dueStudentsGrid"></div>
+            </section>
+
+            <section id="paid" class="page-section">
+                <h2>Students with Fees Paid</h2>
+                <div class="student-grid" id="paidStudentsGrid"></div>
+            </section>
+
+            <section id="today-collection" class="page-section">
+                <h2>Collection Summary</h2>
+                <div class="stats-grid" style="margin-bottom: 24px;">
+                    <div class="stat-card" style="cursor: pointer; box-shadow: 0 0 0 2px var(--primary);" onclick="setCollectionFilter('today')" id="filter-card-today">
+                        <div class="stat-icon" style="background: rgba(46, 196, 182, 0.1); color: #2ec4b6;"><i class="fas fa-calendar-day"></i></div>
+                        <div class="stat-info">
+                            <h3 id="calcToday">₹0</h3>
+                            <p>Today</p>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="cursor: pointer;" onclick="setCollectionFilter('yesterday')" id="filter-card-yesterday">
+                        <div class="stat-icon" style="background: rgba(230, 57, 70, 0.1); color: #e63946;"><i class="fas fa-history"></i></div>
+                        <div class="stat-info">
+                            <h3 id="calcYesterday">₹0</h3>
+                            <p>Yesterday</p>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="cursor: pointer;" onclick="setCollectionFilter('week')" id="filter-card-week">
+                        <div class="stat-icon" style="background: rgba(255, 159, 28, 0.1); color: #ff9f1c;"><i class="fas fa-calendar-week"></i></div>
+                        <div class="stat-info">
+                            <h3 id="calcWeek">₹0</h3>
+                            <p>This Week</p>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="cursor: pointer;" onclick="setCollectionFilter('month')" id="filter-card-month">
+                        <div class="stat-icon" style="background: rgba(67, 97, 238, 0.1); color: #4361ee;"><i class="fas fa-calendar-alt"></i></div>
+                        <div class="stat-info">
+                            <h3 id="calcMonth">₹0</h3>
+                            <p>This Month</p>
+                        </div>
+                    </div>
+                </div>
+                <h2 id="collectionGridTitle">Recent Transactions (Today)</h2>
+                <div class="student-grid" id="todayCollectionGrid"></div>
+            </section>
+
+            <section id="sirs" class="page-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <h2 id="sirsTitle">Manage Sirs</h2>
+                    <button class="btn-primary" id="openAddSirModalBtn"><i class="fas fa-plus"></i> Add Sir</button>
+                </div>
+                <div class="student-grid" id="sirsGrid">
+                    <!-- Configured Cards by JS -->
+                </div>
+                
+                <div id="batchStudentsContainer" style="display:none; margin-top: 40px;">
+                    <div style="border-top: 1px solid var(--gray-200); padding-top: 30px; margin-bottom: 24px;">
+                        <h2 id="batchStudentsTitle">Batch Students</h2>
+                    </div>
+                    <div class="student-grid" id="batchStudentsGrid">
+                        <!-- JS Generated Batch Students -->
+                    </div>
+                </div>
+            </section>
+
+            <section id="sir-details" class="page-section">
+                <div style="margin-bottom: 24px;">
+                    <button class="btn-outline" onclick="changeSection('sirs')" style="margin-bottom: 15px;"><i class="fas fa-arrow-left"></i> Back to Sirs</button>
+                    <h2 id="sirDetailsTitle">Details</h2>
+                    
+                    <div class="stats-grid" style="margin-top: 15px;">
+                        <div class="stat-card" style="padding: 15px; box-shadow: none; border: 1px solid var(--gray-200);">
+                            <div class="stat-info">
+                                <h3 id="sirPaidCount" style="color: var(--success);">0</h3>
+                                <p>Paid Students</p>
+                            </div>
+                        </div>
+                        <div class="stat-card" style="padding: 15px; box-shadow: none; border: 1px solid var(--gray-200);">
+                            <div class="stat-info">
+                                <h3 id="sirDueCount" style="color: var(--danger);">0</h3>
+                                <p>Due Students</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Students List</h3>
+                <div class="student-grid" id="sirDetailsGrid" style="margin-top: 20px;">
+                    <!-- JS generated -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for adding student -->
+    <div class="modal-overlay" id="studentModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Student</h2>
+                <button class="close-btn" id="closeModalBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="studentForm">
+                    <div class="form-group">
+                        <label for="studentName">Full Name</label>
+                        <input type="text" id="studentName" required placeholder="e.g. Alice">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentCourse">Enrolled Sport</label>
+                        <input type="text" id="studentCourse" required placeholder="e.g. Cricket or Tennis">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentPhone">Phone Number</label>
+                        <input type="tel" id="studentPhone" required placeholder="e.g. +1 555-555-5555">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentEmail">Email Address</label>
+                        <input type="email" id="studentEmail" placeholder="e.g. alice@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentSir">Assign to Sir</label>
+                        <div style="display: flex; gap: 8px;">
+                            <select id="studentSir" style="flex: 1;">
+                                <!-- JS gen -->
+                            </select>
+                            <button type="button" class="btn-outline" onclick="changeSection('sirs'); document.getElementById('studentModal').classList.remove('active');" style="white-space: nowrap;">+ Manage Sirs</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentBatch">Batch Timing</label>
+                        <select id="studentBatch" required>
+                            <option value="Morning 1">Morning 1 Batch</option>
+                            <option value="Morning 2">Morning 2 Batch</option>
+                            <option value="Evening 1">Evening 1 Batch</option>
+                            <option value="Evening 2">Evening 2 Batch</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentJoinDate">Date of Joining</label>
+                        <input type="date" id="studentJoinDate" required>
+                    </div>
+                    <div class="form-group" style="display:flex; gap:10px;">
+                        <div style="flex:1;" id="admissionFeeContainer">
+                            <label for="admissionFee">Admission Fee (₹)</label>
+                            <input type="number" id="admissionFee" required placeholder="e.g. 500" min="0" step="0.01" oninput="calculateInitialPayment()">
+                        </div>
+                        <div style="flex:1;">
+                            <label for="monthlyFee">Monthly Fee (₹)</label>
+                            <input type="number" id="monthlyFee" required placeholder="e.g. 1000" min="0" step="0.01" oninput="calculateInitialPayment()">
+                        </div>
+                    </div>
+                    <div id="paymentEntrySection" style="background: var(--gray-100); padding: 15px; border-radius: var(--radius-md); margin-bottom: 20px;">
+                        <label style="display:block; margin-bottom:10px; font-weight:600; font-size:0.95rem; color:var(--dark);">Initial Payment Setup</label>
+                        <div class="form-group" style="display:flex; gap:10px; margin-bottom: 10px;">
+                            <div style="flex:1;">
+                                <label for="initialPaymentMethod" style="font-size:0.85rem;">Payment Method</label>
+                                <select id="initialPaymentMethod" onchange="calculateInitialPayment()">
+                                    <option value="Cash">Cash</option>
+                                    <option value="Online">Online</option>
+                                    <option value="Unpaid">Unpaid</option>
+                                </select>
+                            </div>
+                            <div style="flex:1;">
+                                <label for="initialPaidAmount" style="font-size:0.85rem;">Amount Paid (₹)</label>
+                                <input type="number" id="initialPaidAmount" placeholder="Full Fee" min="0" step="0.01" oninput="calculateInitialPayment()">
+                            </div>
+                        </div>
+                        <div id="dynamicDueBadge" style="display:none; font-size: 0.9rem; font-weight: 600; color: var(--danger); padding: 8px; background: rgba(230,57,70,0.1); border-radius: var(--radius-md); text-align: center;">
+                            Pending Due Balance: ₹<span id="dynamicDueAmountText">0</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary w-100" id="submitBtnText">Save Student Details</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for student details -->
+    <div class="modal-overlay" id="detailsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Student Details</h2>
+                <button class="close-btn" id="closeDetailsBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="detailsModalContent">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for adding/editing sir -->
+    <div class="modal-overlay" id="sirModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="sirModalTitle">Add New Sir</h2>
+                <button class="close-btn" id="closeSirModalBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="sirForm">
+                    <div class="form-group">
+                        <label for="sirName">Sir Full Name</label>
+                        <input type="text" id="sirName" required placeholder="e.g. John Sir">
+                    </div>
+                    <div class="form-group">
+                        <label for="sirPhone">Phone Number</label>
+                        <input type="tel" id="sirPhone" required placeholder="e.g. +1 555-555-5555">
+                    </div>
+                    <div class="form-group">
+                        <label for="sirSport">Sport Teaching</label>
+                        <input type="text" id="sirSport" required placeholder="e.g. Cricket">
+                    </div>
+                    <button type="submit" class="btn-primary w-100" id="submitSirBtnText">Save Sir Details</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Method Modal -->
+    <div class="modal-overlay" id="paymentModal" style="z-index: 105;">
+        <div class="modal" style="max-width: 400px; text-align: center;">
+            <div class="modal-header">
+                <h2 style="margin: 0 auto; font-size: 1.5rem;" id="paymentModalTitle">Payment Checkout</h2>
+            </div>
+            
+            <div style="text-align: left; margin-bottom: 20px; margin-top: 10px;">
+                <label for="paymentDateInput" style="display:block; margin-bottom:8px; font-weight:500; font-size:0.9rem; color:var(--gray-800);">Payment Date <span style="color:var(--danger)">*</span></label>
+                <input type="date" id="paymentDateInput" style="width: 100%; padding: 12px 16px; border: 1px solid var(--gray-300); border-radius: var(--radius-md); font-size: 1rem; outline: none; transition: var(--transition);">
+            </div>
+
+            <div id="clearDueAmountContainer" style="text-align: left; margin-bottom: 20px; display: none;">
+                <label for="clearDueAmountInput" style="display:block; margin-bottom:8px; font-weight:500; font-size:0.9rem; color:var(--gray-800);">Amount Paid Today (₹) <span style="color:var(--danger)">*</span></label>
+                <input type="number" id="clearDueAmountInput" min="0" step="1" style="width: 100%; padding: 12px 16px; border: 1px solid var(--gray-300); border-radius: var(--radius-md); font-size: 1rem; outline: none; transition: var(--transition);">
+                <small style="color:var(--gray-500); display:block; margin-top:5px; font-size:0.8rem;" id="clearDueAmountHelp"></small>
+            </div>
+
+            <p style="color: var(--gray-600); margin-bottom: 12px; text-align: left; font-size: 0.95rem;">Select Payment Method:</p>
+            <div class="modal-body" style="display:flex; gap: 15px;">
+                <button class="btn-primary w-100" style="background-color: #2b2d42; justify-content: center; font-size: 1.05rem; padding: 12px;" onclick="finalizePayment('Cash')"><i class="fas fa-money-bill-wave"></i> Cash</button>
+                <button class="btn-primary w-100" style="background-color: var(--primary); justify-content: center; font-size: 1.05rem; padding: 12px;" onclick="finalizePayment('Online')"><i class="fas fa-mobile-alt"></i> Online</button>
+            </div>
+            <button class="btn-outline" style="width: 100%; margin-top: 15px;" onclick="document.getElementById('paymentModal').classList.remove('active');">Cancel Checkout</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
