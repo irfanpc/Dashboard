@@ -220,6 +220,14 @@ window.changeSection = function(targetId) {
         }
     });
 
+    // Close mobile sidebar if open
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    if (sidebar && sidebar.classList.contains('active')) {
+        sidebar.classList.remove('active');
+        if (overlay) overlay.classList.remove('active');
+    }
+
     renderAll();
 }
 
@@ -718,23 +726,25 @@ function renderTable(visibleStudents) {
         const info = getStudentStatusInfo(student);
         const tr = document.createElement('tr');
         tr.innerHTML = `
-            <td>
+            <td data-label="Name & Sir">
                 <strong>${student.name}</strong>
                 <div style="font-size:0.8rem; color:var(--gray-600); margin-top:4px;">Sir: ${student.sir || 'Unassigned'} • Batch: ${student.batch || 'Morning'}</div>
             </td>
-            <td>${formatDate(student.joinDate)}</td>
-            <td><strong>${formatDate(student.nextDueDate)}</strong></td>
-            <td>₹${student.fee}</td>
-            <td><span class="status-badge status-${info.class}">${info.text}</span></td>
-            <td style="display:flex; gap:10px; align-items:center;">
-                <div class="dropdown" id="drop-t-${student.id}">
-                    <button class="dropdown-btn" onclick="toggleDropdown('t-${student.id}', event)">
-                        <i class="fas fa-ellipsis-v"></i>
-                    </button>
-                    <div class="dropdown-content">
-                        <div class="dropdown-item" onclick="showStudentDetails('${student.id}')"><i class="fas fa-info-circle"></i> Details</div>
-                        <div class="dropdown-item" onclick="editStudent('${student.id}')"><i class="fas fa-edit"></i> Edit</div>
-                        <div class="dropdown-item danger" onclick="removeStudent('${student.id}')"><i class="fas fa-trash"></i> Delete</div>
+            <td data-label="Join Date">${formatDate(student.joinDate)}</td>
+            <td data-label="Next Fee Due"><strong>${formatDate(student.nextDueDate)}</strong></td>
+            <td data-label="Fee">₹${student.fee}</td>
+            <td data-label="Status"><span class="status-badge status-${info.class}">${info.text}</span></td>
+            <td data-label="Actions">
+                <div style="display:flex; gap:10px; align-items:center; justify-content: flex-end;">
+                    <div class="dropdown" id="drop-t-${student.id}">
+                        <button class="dropdown-btn" onclick="toggleDropdown('t-${student.id}', event)">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <div class="dropdown-item" onclick="showStudentDetails('${student.id}')"><i class="fas fa-info-circle"></i> Details</div>
+                            <div class="dropdown-item" onclick="editStudent('${student.id}')"><i class="fas fa-edit"></i> Edit</div>
+                            <div class="dropdown-item danger" onclick="removeStudent('${student.id}')"><i class="fas fa-trash"></i> Delete</div>
+                        </div>
                     </div>
                 </div>
             </td>
@@ -762,35 +772,37 @@ function renderAllStudentsTable(visibleStudents) {
         const tr = document.createElement('tr');
         tr.className = info.isDue ? 'row-due' : 'row-paid';
         tr.innerHTML = `
-            <td>
+            <td data-label="Name & details">
                 <strong>${student.name}</strong>
                 <div style="font-size:0.8rem; color:var(--gray-600); margin-top:4px;">Sport: ${student.course || 'Unknown'} | Sir: ${student.sir || 'Unassigned'} | Batch: ${student.batch || 'Morning'}</div>
             </td>
-            <td>
+            <td data-label="Contact Info">
                 <div><i class="fas fa-phone-alt"></i> ${student.phone || 'N/A'}</div>
                 <div style="font-size:0.8rem; color:var(--gray-600); margin-top:4px;"><i class="fas fa-envelope"></i> ${student.email || 'N/A'}</div>
             </td>
-            <td>
+            <td data-label="Joining / Due">
                 <div>Join: ${formatDate(student.joinDate)}</div>
                 <div style="font-size:0.8rem; color:var(--dark); font-weight:600; margin-top:4px;">Due: ${formatDate(student.nextDueDate)}</div>
                 ${student.lastPaidDate ? `<div style="font-size:0.75rem; color:var(--success); margin-top:4px;"><i class="fas fa-check"></i> Paid: ${formatDate(student.lastPaidDate)} <span style="font-weight: bold;">(${student.lastPaymentMethod || 'Cash'})</span></div>` : ''}
             </td>
-            <td>
+            <td data-label="Fee & Status">
                 <div style="font-weight:600;">₹${student.fee} / month</div>
                 ${student.dueBalance ? `<div style="font-size:0.8rem; color:var(--danger); margin-top:4px; font-weight:600;">Due: ₹${student.dueBalance}</div>` : ''}
                 <div style="margin-top:4px;"><span class="status-badge status-${info.class}">${info.text}</span></div>
             </td>
-            <td style="display:flex; gap:10px; align-items:center;">
-                ${student.dueBalance > 0 ? `<button class="btn-outline" style="border-color:var(--danger); color:var(--danger); padding:6px 10px; font-size:0.8rem;" onclick="promptClearDue('${student.id}')" title="Clear Pending Due">Clear Info</button>` : ''}
-                ${actionBtn}
-                <div class="dropdown" id="drop-alltbl-${student.id}">
-                    <button class="dropdown-btn" onclick="toggleDropdown('alltbl-${student.id}', event)">
-                        <i class="fas fa-ellipsis-v"></i>
-                    </button>
-                    <div class="dropdown-content" style="right: 0;">
-                        <div class="dropdown-item" onclick="showStudentDetails('${student.id}')"><i class="fas fa-info-circle"></i> Details</div>
-                        <div class="dropdown-item" onclick="editStudent('${student.id}')"><i class="fas fa-edit"></i> Edit</div>
-                        <div class="dropdown-item danger" onclick="removeStudent('${student.id}')"><i class="fas fa-trash"></i> Delete</div>
+            <td data-label="Actions">
+                <div style="display:flex; gap:10px; align-items:center; justify-content: flex-end;">
+                    ${student.dueBalance > 0 ? `<button class="btn-outline" style="border-color:var(--danger); color:var(--danger); padding:6px 10px; font-size:0.8rem;" onclick="promptClearDue('${student.id}')" title="Clear Pending Due">Clear Info</button>` : ''}
+                    ${actionBtn}
+                    <div class="dropdown" id="drop-alltbl-${student.id}">
+                        <button class="dropdown-btn" onclick="toggleDropdown('alltbl-${student.id}', event)">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <div class="dropdown-content" style="right: 0;">
+                            <div class="dropdown-item" onclick="showStudentDetails('${student.id}')"><i class="fas fa-info-circle"></i> Details</div>
+                            <div class="dropdown-item" onclick="editStudent('${student.id}')"><i class="fas fa-edit"></i> Edit</div>
+                            <div class="dropdown-item danger" onclick="removeStudent('${student.id}')"><i class="fas fa-trash"></i> Delete</div>
+                        </div>
                     </div>
                 </div>
             </td>
@@ -1069,6 +1081,23 @@ window.toggleSidebarMenu = function(id, event) {
     if(menu) {
         menu.style.display = menu.style.display === 'none' ? 'flex' : 'none';
     }
+}
+
+// Mobile Menu Logic
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const sidebarOverlay = document.getElementById('sidebarOverlay');
+const sidebar = document.getElementById('sidebar');
+
+if (mobileMenuBtn && sidebar && sidebarOverlay) {
+    mobileMenuBtn.addEventListener('click', () => {
+        sidebar.classList.add('active');
+        sidebarOverlay.classList.add('active');
+    });
+
+    sidebarOverlay.addEventListener('click', () => {
+        sidebar.classList.remove('active');
+        sidebarOverlay.classList.remove('active');
+    });
 }
 
 window.setCollectionFilter = function(filter) {
